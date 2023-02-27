@@ -24,6 +24,11 @@ build_flags =
   -D ESP32_DUAL_TASK
 ```
 
+You might need to remove the current framework-arduinoespressif32 package using this command:
+```sh
+rm -rf ~/.platformio/packages/framework-arduinoespressif32
+```
+
 Then in `main.cpp` file, you add setup2 and loop2 functions and see how it works.
 
 ```cpp
