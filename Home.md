@@ -1,38 +1,27 @@
-# How to use arduino-esp32-x2 packages
+# How to use arduino-esp32-x2 package
+To use the arduino-esp32-x2 packages, follow these steps:
 
-Set platform_packages as `framework-arduinoespressif32 @ https://github.com/openhoangnc/arduino-esp32-x2.git`
-
-And define `ESP32_DUAL_TASK` in build_flags
-
-Like this
+1. Set the platform_packages field in your platformio.ini file as follows:
 
 ```yml
-[env:esp32dev]
-platform = espressif32
 platform_packages = framework-arduinoespressif32 @ https://github.com/openhoangnc/arduino-esp32-x2.git
-framework = arduino
-board = esp32dev
-board_build.partitions = huge_app.csv
-upload_speed = 921600 ; CP2102
-; upload_speed = 2000000 ; CH340
-monitor_speed = 115200
-lib_deps = 
-  h2zero/NimBLE-Arduino@^1.4.1
-  t-vk/ESP32 BLE Keyboard@^0.3.2
-build_flags = 
-  -D USE_NIMBLE
-  -D ESP32_DUAL_TASK
 ```
 
-You might need to remove the current framework-arduinoespressif32 package using this command:
-```sh
+2. Define ESP32_DUAL_TASK in the build_flags field of the same file:
+
+```yml
+build_flags = -D ESP32_DUAL_TASK
+```
+
+3. Optionally, remove the current framework-arduinoespressif32 package using this command:
+
+```yml
 rm -rf ~/.platformio/packages/framework-arduinoespressif32
 ```
 
-Then in `main.cpp` file, you add setup2 and loop2 functions and see how it works.
+4. In your main.cpp file, add the setup2 and loop2 functions as shown below:
 
 ```cpp
-
 #include <Arduino.h>
 #include <BleKeyboard.h>
 
@@ -58,5 +47,6 @@ void loop2() {
     sleep(3);
   }
 }
-
 ```
+
+This code sets up a BLE keyboard and prints a message to it using the loop2 function when it is connected.
